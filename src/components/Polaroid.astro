@@ -1,0 +1,18 @@
+---
+// Foto limpia, sin marco, sin giro y sin sombra (estilo minimalista).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata; alt: string; sizes: string;
+  class?: string; widths?: number[]; rot?: number; style?: string;
+}
+const { src, alt, sizes, class: clase = '', style, widths = [360, 560, 800, 1100] } = Astro.props;
+---
+<figure class={`foto ${clase}`} style={style}>
+  <Picture src={src} alt={alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading="lazy" decoding="async" />
+  <slot />
+</figure>
+<style>
+  .foto { position: relative; margin: 0; }
+  .foto :global(img) { display: block; width: 100%; height: auto; }
+</style>

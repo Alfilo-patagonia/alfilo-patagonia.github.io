@@ -1,0 +1,18 @@
+---
+// Botón flotante de WhatsApp, fijo abajo a la derecha en todas las páginas.
+import { linkWhatsApp } from '../data/sitio';
+---
+<a class="wa-flotante" href={linkWhatsApp('Hola! Quiero hacer una consulta')} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9.2 8.6c.2 2.6 2.4 5 5.2 5.6l1-1.2-1.6-1-.8.6c-.8-.4-1.6-1.2-2-2l.6-.8-1-1.6Z"/></svg>
+</a>
+
+<style>
+  .wa-flotante { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40;
+    width: 3.75rem; height: 3.75rem; border-radius: 50%; display: grid; place-items: center;
+    background: #25D366; color: #fff; box-shadow: 0 6px 18px rgb(8 13 12 / .3); transition: transform .2s, box-shadow .2s; }
+  .wa-flotante svg { width: 2rem; height: 2rem; }
+  .wa-flotante:hover { transform: scale(1.06); box-shadow: 0 8px 22px rgb(8 13 12 / .38); }
+  .wa-flotante:focus-visible { outline: 3px solid var(--carbon); outline-offset: 3px; }
+  @media (min-width: 900px) { .wa-flotante { right: 1.75rem; bottom: 1.75rem; width: 4rem; height: 4rem; } }
+  @media (prefers-reduced-motion: reduce) { .wa-flotante { transition: none; } }
+</style>

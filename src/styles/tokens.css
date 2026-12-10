@@ -1,0 +1,39 @@
+/* ==========================================================
+   Design tokens · Al Filo Cueros
+   Se definen UNA sola vez acá. Todo el sitio usa estas variables.
+   ========================================================== */
+:root {
+  /* Paleta del manual de marca */
+  --crema: #F0EDE5;       /* Crema niebla · fondo principal, aire */
+  --carbon: #080D0C;      /* Carbón · texto, logo, contraste */
+  --caramelo: #A0683F;    /* Caramelo · acento, detalles a mano */
+  --suela: #4B3324;       /* Suela · fondos cálidos oscuros, texto secundario */
+  --musgo: #5E6448;       /* Musgo · el bosque, fondos alternativos */
+  --arena: #D8C4AE;       /* Arena · gamuza, cajas, bordes suaves */
+  --rojo-lacre: #B23A2E;  /* Rojo lacre · contraste puntual (≤ 2 %) */
+
+  /* Tipografías */
+  --f-titulo: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --f-texto: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mano: 'Nothing You Could Do', 'Segoe Script', cursive;
+
+  /* Escala tipográfica (mobile first, crece con clamp) */
+  --t-hero: clamp(3.25rem, 11vw, 7.5rem);
+  --t-h2: clamp(2rem, 4.6vw, 3.25rem);
+  --t-h3: clamp(1.6rem, 3.6vw, 2.25rem);
+  --t-mano: clamp(1.35rem, 3vw, 1.85rem);
+  --t-texto: 1.0625rem;
+  --t-sub: 0.78rem;
+  --tracking-sub: 0.28em;
+
+  /* Espacios */
+  --gutter: max(1.25rem, 5vw);
+  --seccion: clamp(4.5rem, 11vw, 9rem);
+  --ancho: 1240px;
+  --radio: 4px;
+
+  /* Detalles */
+  --sombra-foto: 0 18px 40px -18px rgb(8 13 12 / 0.45), 0 4px 10px -4px rgb(8 13 12 / 0.25);
+  --t-cursiva: clamp(2.6rem, 7vw, 5rem); /* cursiva grande superpuesta a las fotos */
+  --blanco: #FFFFFF;      /* bloques blancos sobre el crema, estilo editorial */
+}

@@ -1,0 +1,63 @@
+---
+import costura from '../assets/fotos/detalle_costura.jpg';
+import argolla from '../assets/fotos/detalle_argolla.jpg';
+import chaleco from '../assets/fotos/detalle_chaleco.jpg';
+import Polaroid from './Polaroid.astro';
+import NotaMano from './NotaMano.astro';
+---
+<section class="seccion detalles" id="hecho-a-mano" aria-labelledby="detalles-titulo">
+  <div class="contenedor">
+    <div class="encabezado detalles__enc">
+      <p class="sub">Detalles</p>
+      <h2 id="detalles-titulo">Hecho <em>a mano</em></h2>
+    </div>
+    <div class="collage">
+      <div class="collage__item collage__item--a">
+        <Polaroid src={costura} sizes="(min-width: 900px) 360px, (min-width: 600px) 42vw, 70vw"
+          alt="Borde del Chaleco Bayo cosido a mano con tiento de cuero, y las manos atando el cordón." />
+        <NotaMano texto="costura a mano" flecha="arriba-der" rot={-6} color="var(--carbon)" class="collage__nota collage__nota--a" />
+      </div>
+      <div class="collage__item collage__item--b">
+        <Polaroid src={argolla} sizes="(min-width: 900px) 330px, (min-width: 600px) 40vw, 64vw"
+          alt="Primer plano de la argolla de metal del Top Zaino, sujeta al cuero con dos remaches." />
+        <NotaMano texto="detalles" flecha="izq" rot={5} color="var(--carbon)" class="collage__nota collage__nota--b" />
+      </div>
+      <div class="collage__item collage__item--c">
+        <Polaroid src={chaleco} sizes="(min-width: 900px) 340px, (min-width: 600px) 42vw, 70vw"
+          alt="Costado del Chaleco Bayo con tachas, con el cordón lateral que cruza el cuero vacuno gamuzado." />
+        <NotaMano texto="cuero vacuno" flecha="arriba" rot={-4} color="var(--carbon)" class="collage__nota collage__nota--c" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .detalles { background: var(--blanco); overflow: hidden; }
+  .detalles__enc { text-align: center; justify-items: center; }
+  .collage { display: grid; gap: 6rem 1rem; padding-bottom: 3rem; }
+  .collage__item { position: relative; }
+  .collage__item :global(.foto) { width: 70%; }
+  .collage__item--a :global(.foto) { margin-left: 4%; }
+  .collage__item--b :global(.foto) { margin-left: auto; margin-right: 4%; width: 64%; }
+  .collage__item--c :global(.foto) { margin-left: 14%; }
+  .collage__item :global(.collage__nota) { position: absolute; z-index: 3; }
+  .collage__item :global(.collage__nota--a) { right: 2%; bottom: -3.6rem; }
+  .collage__item :global(.collage__nota--b) { left: 0; top: 30%; flex-direction: column-reverse !important; align-items: flex-end; }
+  .collage__item :global(.collage__nota--c) { left: 18%; bottom: -4.4rem; }
+  @media (min-width: 600px) {
+    .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .collage__item :global(.foto) { width: 86%; }
+    .collage__item--b { margin-top: 6rem; }
+    .collage__item--c { grid-column: 1 / -1; width: 50%; margin: -2rem auto 0; }
+    .collage__item--c :global(.foto) { margin-left: 8%; }
+  }
+  @media (min-width: 900px) {
+    .collage { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2rem; }
+    .collage__item--b { margin-top: 7rem; }
+    .collage__item--c { grid-column: auto; width: auto; margin: 2.5rem 0 0; }
+    .collage__item--c :global(.foto) { margin-left: 8%; }
+    .collage__item :global(.collage__nota--a) { right: -4%; bottom: -3.5rem; }
+    .collage__item :global(.collage__nota--c) { left: 12%; }
+    .detalles { padding-bottom: calc(var(--seccion) + 3rem); }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import logoBlanco from '../assets/logo/logo_white.png';
+import logoNegro from '../assets/logo/logo_black.png';
+import { MENU } from '../data/sitio';
+---
+<header class="header" data-header>
+  <div class="header__in">
+    <a class="header__logo" href="/" aria-label="Al Filo Cueros, ir al inicio">
+      <Image src={logoBlanco} alt="" widths={[180, 360]} sizes="180px" class="logo logo--blanco" loading="eager" />
+      <Image src={logoNegro} alt="" widths={[180, 360]} sizes="180px" class="logo logo--negro" loading="eager" />
+    </a>
+    <button class="header__boton" type="button" aria-expanded="false" aria-controls="menu" data-menu-boton>
+      <span class="sr">Menú</span>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 C12 9.5 20 10.8 27 10" /><path d="M5 16.2 C12 16.8 20 15.6 27 16.3" /><path d="M5 22 C12 21.4 20 22.6 27 21.8" /></svg>
+    </button>
+    <nav class="header__nav" id="menu" aria-label="Principal" data-menu>
+      <ul>
+        {MENU.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 20; color: #fff; transition: background-color .3s, color .3s, box-shadow .3s; }
+  .header__in { max-width: calc(var(--ancho) + 2 * var(--gutter)); margin: 0 auto; padding: .75rem var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .header__logo { display: block; position: relative; width: clamp(120px, 26vw, 168px); padding: .35rem 0; transition: width .3s; }
+  .header__logo :global(.logo) { display: block; width: 100%; height: auto; }
+  .header__logo :global(.logo--negro) { position: absolute; inset: .35rem 0 auto; opacity: 0; }
+  .solido { background: var(--crema); color: var(--carbon); box-shadow: 0 1px 0 rgb(75 51 36 / .14); }
+  .solido .header__logo { width: 120px; }
+  .solido .header__logo :global(.logo--negro) { opacity: 1; }
+  .solido .header__logo :global(.logo--blanco) { opacity: 0; }
+  .header__logo :global(.logo) { transition: opacity .3s; }
+
+  .header__boton { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -8px; background: none; border: 0; color: inherit; cursor: pointer; border-radius: var(--radio); }
+  .header__boton svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .header__nav ul { list-style: none; margin: 0; padding: 0; }
+  .header__nav a { display: block; font-family: var(--f-texto); font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tracking-sub); text-transform: uppercase; text-decoration: none; color: inherit; padding: .9rem .25rem; }
+
+  /* Mobile: menú desplegable */
+  @media (max-width: 899px) {
+    .header__nav { position: absolute; inset: 100% 0 auto; background: var(--crema); color: var(--carbon); padding: .5rem var(--gutter) 1.25rem; box-shadow: 0 14px 24px -16px rgb(8 13 12 / .35); display: none; }
+    .header__nav.abierto { display: block; }
+    .header__nav li + li { border-top: 1px solid var(--arena); }
+    .menu-abierto { background: var(--crema); color: var(--carbon); }
+    .menu-abierto .header__logo :global(.logo--negro) { opacity: 1; }
+    .menu-abierto .header__logo :global(.logo--blanco) { opacity: 0; }
+  }
+  @media (min-width: 900px) {
+    .header__boton { display: none; }
+    .header__nav ul { display: flex; gap: clamp(.75rem, 2vw, 2rem); }
+    .header__nav a { padding: .75rem .1rem; text-decoration: underline 1.5px transparent; text-underline-offset: .6em; transition: text-decoration-color .25s; }
+    .header__nav a:hover { text-decoration-color: currentColor; }
+    .header__nav a { white-space: nowrap; }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .header__nav ul { gap: .9rem; }
+    .header__nav a { font-size: .68rem; letter-spacing: .1em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .header, .header__logo, .header__logo :global(.logo) { transition: none; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const boton = document.querySelector<HTMLButtonElement>('[data-menu-boton]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const hero = document.getElementById('inicio');
+
+  // Transparente solo arriba de todo, sobre la foto de portada. Apenas se baja, fondo crema + logo negro,
+  // así el texto de la portada nunca pasa por debajo del logo y del menú.
+  if (hero) {
+    const actualizar = () => header.classList.toggle('solido', window.scrollY > 16);
+    window.addEventListener('scroll', actualizar, { passive: true });
+    actualizar();
+  } else header.classList.add('solido');
+
+  const cerrar = () => { menu.classList.remove('abierto'); header.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); };
+  boton.addEventListener('click', () => {
+    const abrir = boton.getAttribute('aria-expanded') !== 'true';
+    menu.classList.toggle('abierto', abrir); header.classList.toggle('menu-abierto', abrir);
+    boton.setAttribute('aria-expanded', String(abrir));
+    if (abrir) menu.querySelector('a')?.focus();
+  });
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) cerrar(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') { cerrar(); boton.focus(); } });
+</script>

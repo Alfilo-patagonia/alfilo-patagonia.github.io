@@ -1,0 +1,221 @@
+---
+import Dibujo from './Dibujo.astro';
+// Perchero: las prendas colgadas una al lado de la otra. Al pasar el mouse se ve el detalle con lupa;
+// al hacer clic (o tocar, en el celular) se abre el visor para girar la prenda.
+import { Picture, getImage } from 'astro:assets';
+import NotaMano from './NotaMano.astro';
+import { MODELOS, PERCHERO, nombreModelo, linkWhatsApp } from '../data/sitio';
+
+const piezas = await Promise.all(PERCHERO.map(async (p) => {
+  const m = MODELOS.find((x) => x.slug === p.slug)!;
+  const lupa = await getImage({ src: p.perchero, width: 1333, format: 'webp', quality: 78 });
+  const giro = await Promise.all(p.giro.map((g) => getImage({ src: g, width: 1000, format: 'webp', quality: 78 })));
+  return { ...p, m, nombre: nombreModelo(m), lupa: lupa.src, giro: giro.map((g) => g.src) };
+}));
+---
+<section class="perchero" id="perchero" aria-labelledby="perchero-titulo">
+  <div class="contenedor perchero__enc">
+    <Dibujo nombre="rollo" class="perchero__dibujo" />
+    <p class="sub">El perchero</p>
+    <h2 id="perchero-titulo">Elegí <em>tu pieza</em></h2>
+    <NotaMano texto="tocá una prenda para girarla" flecha="abajo" rot={-3} color="var(--caramelo)" class="perchero__nota" />
+  </div>
+
+  <div class="barral" data-barral>
+    <div class="barral__in">
+      <span class="barral__palo" aria-hidden="true"></span>
+      <ul class="barral__piezas" role="list">
+        {piezas.map((p, i) => (
+          <li class="colgada" style={`--d:${i * 0.4}s`}>
+            <button type="button" class="colgada__boton" data-pieza={i} data-lupa={p.lupa}
+              aria-label={`${p.nombre}: ver de cerca y girar`} aria-haspopup="dialog">
+              <Picture src={p.perchero} alt={`${p.nombre} colgado en una percha de madera, de frente.`}
+                widths={[400, 640, 900]} sizes="(min-width: 900px) 33vw, 72vw" formats={['avif', 'webp']}
+                loading="lazy" decoding="async" />
+              <span class="lupa" aria-hidden="true"></span>
+              <span class="colgada__etiqueta"><span class="modelo">{p.m.tipo} <span class="modelo__nombre">{p.m.nombre}</span></span><span class="colgada__girar">Ver y girar</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <dialog class="visor" data-visor aria-labelledby="visor-titulo">
+    <button type="button" class="visor__cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.8 18.3 18.2M18.4 5.6 5.7 18.4" /></svg></button>
+    {piezas.map((p, i) => (
+      <div class="visor__pieza" data-visor-pieza={i} data-inicio={p.inicio} hidden>
+        <div class="giro" data-giro tabindex="0" role="slider" aria-label={`Girar ${p.nombre}`}
+          aria-valuemin="1" aria-valuemax={p.giro.length} aria-valuenow={p.inicio + 1}>
+          {p.giro.map((src, j) => (
+            <img data-src={src} alt={j === p.inicio ? `${p.nombre} en la percha` : ''} class="giro__foto" width="1000" height="1500" draggable="false" />
+          ))}
+          <span class="giro__ayuda" aria-hidden="true">
+            <svg viewBox="0 0 48 20"><path d="M6 10.5C17 15 31 15 42 10.5M6 10.5l5-4.5M6 10.5l5.5 3.5M42 10.5l-5-4.5M42 10.5l-5.5 3.5" /></svg>
+            arrastrá para girar
+          </span>
+        </div>
+        <div class="visor__info">
+          <p class="sub">El perchero</p>
+          <h3 class="modelo visor__titulo" id={i === 0 ? 'visor-titulo' : undefined}>{p.m.tipo} <span class="modelo__nombre">{p.m.nombre}</span></h3>
+          <p>{p.m.linea}</p>
+          <div class="giro__controles">
+            <button type="button" class="giro__btn" data-ant aria-label="Girar a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12.5C14 11.5 9 12 5 12.3M10 6.5 4.5 12.3l5.8 5.4" /></svg></button>
+            <span class="giro__cuenta" data-cuenta>{p.inicio + 1} / {p.giro.length}</span>
+            <button type="button" class="giro__btn" data-sig aria-label="Girar a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5C10 11.5 15 12 19 12.3M14 6.5l5.5 5.8-5.8 5.4" /></svg></button>
+          </div>
+          <div class="visor__botones">
+            <a class="boton boton--oscuro" href={linkWhatsApp(`Hola! Quiero consultar por el ${p.nombre}`)} target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <a class="boton boton--linea" href={`/modelos/${p.slug}/`}>Ver todas las fotos</a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </dialog>
+</section>
+
+<style>
+  .perchero { padding-top: var(--seccion); background: var(--crema); }
+  .perchero__enc { position: relative; display: grid; gap: 1rem; justify-items: start; margin-bottom: 1.5rem; }
+  .perchero__enc h2 { font-size: var(--t-h2); }
+  .perchero__enc :global(.perchero__dibujo) { position: absolute; right: var(--gutter); top: 0; width: clamp(70px, 12vw, 130px); }
+  .perchero__enc :global(.perchero__nota) { margin-left: 8%; font-size: clamp(1.25rem, 4.6vw, 1.6rem); }
+  @media (min-width: 768px) { .perchero__enc :global(.perchero__nota) { margin-left: 30%; } }
+
+  /* El barral: una barra de madera oscura de la que cuelgan las perchas */
+  .barral { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .barral::-webkit-scrollbar { display: none; }
+  .barral__in { position: relative; width: max-content; padding-top: 14px; }
+  .barral__palo { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 16px; background: var(--suela);
+    border-top: 3px solid var(--caramelo); border-bottom: 2px solid var(--carbon); box-shadow: 0 6px 10px -4px rgb(8 13 12 / .55); }
+  .barral__piezas { list-style: none; margin: 0; padding: 0; display: flex; }
+  .colgada { width: 72vw; scroll-snap-align: center; }
+  .colgada__boton { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--arena); cursor: zoom-in; overflow: hidden; color: inherit; text-align: left; }
+  .colgada__boton :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; transform-origin: 50% 0; transition: transform .5s ease, filter .3s; }
+  .colgada__boton:hover :global(img), .colgada__boton:focus-visible :global(img) { transform: rotate(-.6deg) scale(1.015); }
+  .colgada__etiqueta { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .2rem; background: var(--crema); padding: .8rem 1rem; }
+  .colgada__etiqueta .modelo { font-size: 1.25rem; }
+  .colgada__girar { white-space: nowrap; font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tracking-sub); text-transform: uppercase; color: var(--suela); }
+  .lupa { display: none; }
+
+  @media (min-width: 900px) {
+    .barral { overflow: visible; }
+    .barral__in { width: 100%; }
+    .colgada { width: calc(100% / 3); }
+    .colgada__etiqueta { opacity: 0; transform: translateY(.5rem); transition: opacity .25s, transform .25s; }
+    .colgada__boton:hover .colgada__etiqueta, .colgada__boton:focus-visible .colgada__etiqueta { opacity: 1; transform: none; }
+  }
+  /* Lupa: solo con mouse */
+  @media (hover: hover) and (pointer: fine) {
+    .lupa { position: absolute; z-index: 1; display: block; width: 190px; height: 190px; border-radius: 50%; pointer-events: none;
+      border: 3px solid var(--crema); box-shadow: 0 10px 28px rgb(8 13 12 / .45); background-repeat: no-repeat; opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; }
+    .colgada__boton.con-lupa .lupa { opacity: 1; transform: none; }
+  }
+
+  /* Visor */
+  .visor { width: 100%; max-width: 1080px; max-height: 100dvh; height: 100dvh; margin: auto; padding: 0; border: 0; background: var(--crema); color: var(--carbon); overflow: auto; }
+  .visor::backdrop { background: rgb(8 13 12 / .78); }
+  .visor__cerrar { position: absolute; z-index: 3; top: .75rem; right: .75rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--crema); color: var(--carbon); cursor: pointer; }
+  .visor__cerrar svg, .giro__btn svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .visor__pieza { display: grid; }
+  .visor__pieza[hidden] { display: none; }
+  .giro { position: relative; aspect-ratio: 2 / 3; max-height: 72dvh; width: 100%; background: var(--arena); cursor: grab; touch-action: pan-y; user-select: none; overflow: hidden; }
+  .giro:active { cursor: grabbing; }
+  .giro__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .giro__foto.activa { opacity: 1; }
+  .giro__ayuda { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap;
+    font-family: var(--f-mano); font-size: 1.35rem; color: var(--carbon); background: var(--crema); padding: .3rem .9rem; border-radius: 999px; transition: opacity .4s; }
+  .giro__ayuda svg { width: 2.2rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .giro.usado .giro__ayuda { opacity: 0; }
+  .visor__info { padding: 1.5rem var(--gutter) 2rem; display: grid; gap: .9rem; justify-items: start; align-content: center; }
+  .visor__info p { margin: 0; color: var(--suela); }
+  .visor__titulo { font-size: clamp(2rem, 5vw, 3rem); }
+  .giro__controles { display: flex; align-items: center; gap: 1rem; }
+  .giro__btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid var(--carbon); border-radius: 50%; background: none; color: var(--carbon); cursor: pointer; }
+  .giro__btn:hover { background: var(--carbon); color: var(--crema); }
+  .giro__cuenta { font-weight: 400; font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
+  .visor__botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+  @media (min-width: 900px) {
+    .visor { height: auto; max-height: 92dvh; }
+    .visor__pieza { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .giro { aspect-ratio: auto; height: min(92dvh, 860px); max-height: none; }
+    .visor__info { padding: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .colgada__boton :global(img), .lupa, .colgada__etiqueta { transition: none; } }
+</style>
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('[data-visor]')!;
+  const vistas = [...visor.querySelectorAll<HTMLElement>('[data-visor-pieza]')];
+
+  // Lupa que sigue al mouse y muestra la prenda ampliada
+  const AUMENTO = 2.6;
+  document.querySelectorAll<HTMLButtonElement>('[data-pieza]').forEach((b) => {
+    const lupa = b.querySelector<HTMLElement>('.lupa')!;
+    let cargada = false;
+    b.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (!cargada) { lupa.style.backgroundImage = `url(${b.dataset.lupa})`; cargada = true; }
+      b.classList.add('con-lupa');
+    });
+    b.addEventListener('pointerleave', () => b.classList.remove('con-lupa'));
+    b.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = b.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top, t = lupa.offsetWidth / 2;
+      lupa.style.left = `${x - t}px`; lupa.style.top = `${y - t}px`;
+      lupa.style.backgroundSize = `${r.width * AUMENTO}px ${r.height * AUMENTO}px`;
+      lupa.style.backgroundPosition = `${-(x * AUMENTO - t)}px ${-(y * AUMENTO - t)}px`;
+    });
+    b.addEventListener('click', () => abrir(Number(b.dataset.pieza)));
+  });
+
+  // Visor para girar la prenda: arrastrar, flechas del teclado o botones
+  type Estado = { fotos: HTMLImageElement[]; i: number; giro: HTMLElement; cuenta: HTMLElement };
+  const estados = vistas.map((v): Estado => ({
+    fotos: [...v.querySelectorAll<HTMLImageElement>('.giro__foto')],
+    i: Number(v.dataset.inicio), giro: v.querySelector<HTMLElement>('[data-giro]')!, cuenta: v.querySelector<HTMLElement>('[data-cuenta]')!,
+  }));
+  const mostrar = (s: Estado, i: number) => {
+    const n = s.fotos.length;
+    s.i = n >= 12 ? (i + n) % n : Math.max(0, Math.min(n - 1, i)); // con muchas fotos da la vuelta completa
+    s.fotos.forEach((f, j) => f.classList.toggle('activa', j === s.i));
+    s.cuenta.textContent = `${s.i + 1} / ${n}`;
+    s.giro.setAttribute('aria-valuenow', String(s.i + 1));
+  };
+  let abierta = -1;
+  function abrir(k: number) {
+    abierta = k;
+    vistas.forEach((v, j) => (v.hidden = j !== k));
+    const s = estados[k];
+    s.fotos.forEach((f) => { if (!f.src) f.src = f.dataset.src!; });
+    mostrar(s, s.i);
+    visor.showModal();
+    s.giro.focus();
+  }
+  visor.querySelector('[data-cerrar]')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+
+  estados.forEach((s, k) => {
+    const v = vistas[k];
+    v.querySelector('[data-ant]')!.addEventListener('click', () => mostrar(s, s.i - 1));
+    v.querySelector('[data-sig]')!.addEventListener('click', () => mostrar(s, s.i + 1));
+    s.giro.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(s, s.i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(s, s.i + 1); }
+    });
+    let x0 = 0, i0 = 0, arrastrando = false;
+    s.giro.addEventListener('pointerdown', (e) => { arrastrando = true; x0 = e.clientX; i0 = s.i; s.giro.setPointerCapture(e.pointerId); });
+    s.giro.addEventListener('pointermove', (e) => {
+      if (!arrastrando) return;
+      // Recorrer todo el ancho de la foto = recorrer todas las fotos del giro
+      const paso = s.giro.clientWidth / Math.max(s.fotos.length, 6);
+      const d = Math.round((e.clientX - x0) / paso);
+      if (d !== 0) s.giro.classList.add('usado');
+      mostrar(s, i0 - d);
+    });
+    const soltar = () => { arrastrando = false; };
+    s.giro.addEventListener('pointerup', soltar);
+    s.giro.addEventListener('pointercancel', soltar);
+  });
+</script>

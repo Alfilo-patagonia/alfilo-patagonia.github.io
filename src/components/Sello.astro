@@ -1,0 +1,18 @@
+---
+// Sello circular "HECHO A MANO" en rojo lacre, girado.
+interface Props { class?: string; rot?: number }
+const { class: clase = '', rot = -14 } = Astro.props;
+---
+<svg class={`sello ${clase}`} viewBox="0 0 120 120" role="img" aria-label="Sello: hecho a mano" style={`transform:rotate(${rot}deg)`}>
+  <g filter="url(#temblor)" fill="none" stroke="var(--rojo-lacre)">
+    <circle cx="60" cy="60" r="55" stroke-width="2.5" />
+    <circle cx="60" cy="60" r="47" stroke-width="1.2" stroke-dasharray="3 4" />
+  </g>
+  <g fill="var(--rojo-lacre)" font-family="Poppins, sans-serif" font-weight="500" font-size="13" letter-spacing="3" text-anchor="middle">
+    <text x="61.5" y="57">HECHO</text>
+    <text x="61.5" y="75">A MANO</text>
+  </g>
+</svg>
+<style>
+  .sello { width: 7.5rem; height: 7.5rem; display: block; }
+</style>

@@ -1,0 +1,80 @@
+---
+import { Picture } from 'astro:assets';
+import { MODELOS, linkWhatsApp, nombreModelo } from '../data/sitio';
+import NotaMano from './NotaMano.astro';
+---
+<section class="seccion coleccion" id="coleccion" aria-labelledby="coleccion-titulo">
+  <div class="contenedor">
+    <div class="encabezado coleccion__enc">
+      <p class="sub">Nueva colección</p>
+      <h2 id="coleccion-titulo">La <em>colección</em></h2>
+      <a class="boton boton--linea coleccion__cinturones" href="/cinturones/">Ver cinturones</a>
+    </div>
+
+    <ul class="grilla" role="list">
+      {MODELOS.map((m, i) => (
+        <li class={`pieza pieza--${i}`}>
+          <a class="pieza__foto" href={`/modelos/${m.slug}/`} aria-label={`Ver las ${m.fotos.length} fotos del ${nombreModelo(m)}`}>
+            <Picture src={m.fotos[0].src} alt={m.fotos[0].alt} widths={[400, 640, 900, 1200]}
+              sizes="(min-width: 1290px) 590px, (min-width: 768px) 45vw, 92vw"
+              formats={['avif', 'webp']} loading="lazy" decoding="async" />
+            <span class="pieza__mas">{m.fotos.length} fotos</span>
+          </a>
+          <div class="pieza__texto">
+            <h3 class="modelo"><a href={`/modelos/${m.slug}/`}>{m.tipo} <span class="modelo__nombre">{m.nombre}</span></a></h3>
+            <p>{m.linea}</p>
+            <div class="pieza__acciones">
+              <a class="boton boton--linea" href={linkWhatsApp(`Hola! Quiero consultar por el ${nombreModelo(m)}`)}
+                target="_blank" rel="noopener" aria-label={`Consultar por el ${nombreModelo(m)} por WhatsApp`}>Consultar</a>
+              <a class="pieza__ver" href={`/modelos/${m.slug}/`}>Ver más fotos</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="coleccion__nota">
+      <div class="medida">
+        <p class="sub">A tu medida</p>
+        <p>Casi todas nuestras piezas se regulan y se acomodan a tu cuerpo. Y si querés, te la hacemos con tus medidas: la idea es que te llegue tal cual la imaginaste.</p>
+      </div>
+      <NotaMano texto="varios colores disponibles" flecha="arriba" rot={-4} color="var(--suela)" tamano="clamp(1.6rem, 4vw, 2.2rem)" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .coleccion__enc { justify-items: start; }
+  .coleccion__cinturones { margin-top: .5rem; }
+  @media (min-width: 768px) {
+    .coleccion__enc { grid-template-columns: 1fr auto; align-items: end; }
+    .coleccion__enc > :not(.coleccion__cinturones) { grid-column: 1; }
+    .coleccion__cinturones { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0 0 .6rem; }
+  }
+  .grilla { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3.5rem, 8vw, 5rem) clamp(1.5rem, 4vw, 3.5rem); }
+  .pieza__foto { position: relative; }
+  .pieza__foto :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--arena); }
+  .pieza__foto { display: block; overflow: hidden; }
+  .pieza__foto :global(img) { transition: transform .6s ease; }
+  .pieza__foto:hover :global(img) { transform: scale(1.03); }
+  .pieza__mas { position: absolute; left: 1rem; bottom: 1rem; background: var(--crema); color: var(--carbon); font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tracking-sub); text-transform: uppercase; padding: .45rem .8rem; border-radius: var(--radio); }
+  .modelo a { text-decoration: none; }
+  .pieza__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+  .pieza__ver { font-weight: 400; color: var(--carbon); text-decoration: underline 1.5px var(--caramelo); text-underline-offset: .35em; padding: .75rem 0; }
+  .pieza__ver:hover { color: var(--suela); }
+  .pieza__texto { padding-top: 1.4rem; display: grid; justify-items: start; gap: .5rem; }
+  .pieza__texto p { margin: 0 0 .6rem; color: var(--suela); }
+  .coleccion__nota { display: grid; justify-items: center; gap: 1.25rem; margin-top: clamp(3.5rem, 8vw, 5rem); }
+  .medida { max-width: 34rem; border-left: 3px solid var(--caramelo); padding: .25rem 0 .25rem 1.25rem; }
+  .medida .sub { margin: 0 0 .6rem; color: var(--caramelo); }
+  .medida p:last-child { margin: 0; color: var(--carbon); }
+  @media (min-width: 768px) {
+    .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pieza:nth-child(even) { margin-top: clamp(4rem, 10vw, 9rem); }
+    .pieza:nth-child(3) { margin-top: calc(-1 * clamp(4rem, 10vw, 9rem) + 3rem); }
+    /* Se ubica en el hueco que deja la columna izquierda, debajo de la tercera pieza */
+    .coleccion__nota { width: calc(50% - clamp(.75rem, 2vw, 1.75rem)); justify-items: start;
+      margin-top: calc(-2 * clamp(4rem, 10vw, 9rem) + 6rem); }
+    .coleccion__nota :global(.nota) { margin-left: 18%; }
+  }
+</style>

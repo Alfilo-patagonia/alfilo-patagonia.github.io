@@ -1,0 +1,56 @@
+---
+import Dibujo from './Dibujo.astro';
+import { PEDIDOS, INSTAGRAM_CUEROS, WHATSAPP_VISIBLE, linkWhatsApp } from '../data/sitio';
+import NotaMano from './NotaMano.astro';
+---
+<section class="seccion pedir" id="como-pedir" aria-labelledby="pedir-titulo">
+  <div class="contenedor pedir__in">
+    <div class="dibujos pedir__dibujo" aria-hidden="true"><Dibujo nombre="hoja" class="pedir__hoja" /><Dibujo nombre="lavanda-ramo" class="pedir__ramo" /></div>
+    <div class="pedir__enc">
+      <p class="sub">Cómo pedir</p>
+      <h2 id="pedir-titulo">Para hacer <em>un pedido</em></h2>
+      <p class="pedir__bajada">Escribinos por WhatsApp. Hacemos envíos a todo el país.</p>
+    </div>
+    <dl class="lista">
+      {PEDIDOS.map((p) => (
+        <div class="lista__fila"><dt class="sub">{p.titulo}</dt><dd>{p.texto}</dd></div>
+      ))}
+    </dl>
+    <div class="pedir__accion">
+      <NotaMano texto="¡escribinos!" flecha="abajo-der" rot={-5} color="var(--rojo-lacre)" class="pedir__nota" tamano="clamp(1.8rem, 5vw, 2.4rem)" />
+      <div class="pedir__botones">
+        <a class="boton boton--oscuro" href={INSTAGRAM_CUEROS.url} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+          {INSTAGRAM_CUEROS.usuario}
+        </a>
+        <a class="boton boton--linea" href={linkWhatsApp('Hola! Quiero hacer un pedido')} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9.2 8.6c.2 2.6 2.4 5 5.2 5.6l1-1.2-1.6-1-.8.6c-.8-.4-1.6-1.2-2-2l.6-.8-1-1.6Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <p class="pedir__wa">WhatsApp {WHATSAPP_VISIBLE}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pedir { background: var(--blanco); }
+  .pedir__in { position: relative; max-width: calc(760px + 2 * var(--gutter)); text-align: center; display: grid; gap: clamp(2.5rem, 6vw, 3.5rem); justify-items: center; }
+  .pedir__in .pedir__dibujo { position: absolute; right: var(--gutter); top: clamp(-4rem, -6vw, -2.5rem); gap: 0; }
+  .pedir__dibujo :global(.pedir__ramo) { width: clamp(44px, 7vw, 76px); }
+  .pedir__dibujo :global(.pedir__hoja) { width: clamp(30px, 5vw, 54px); margin-right: -.5rem; transform: rotate(-20deg); }
+  .pedir__enc { display: grid; gap: 1rem; justify-items: center; }
+  .pedir__enc h2 { font-size: var(--t-h2); }
+  .pedir__bajada { margin: 0; max-width: 34ch; font-size: 1.05rem; color: var(--carbon); }
+  .lista { width: 100%; margin: 0; border-top: 1px solid var(--carbon); }
+  .lista__fila { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 0; border-bottom: 1px solid rgb(8 13 12 / .35); text-align: left; }
+  .lista dd { margin: 0; font-weight: 400; color: var(--suela); }
+  .pedir__accion { display: grid; justify-items: center; gap: .75rem; }
+  .pedir__accion :global(.pedir__nota) { align-items: center !important; margin-left: 3rem; }
+  .pedir__botones { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+  .pedir__wa { margin: .25rem 0 0; font-size: .9rem; color: var(--suela); }
+  @media (min-width: 900px) {
+    }
+  @media (max-width: 599px) {
+    }
+</style>

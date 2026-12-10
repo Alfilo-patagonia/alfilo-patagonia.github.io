@@ -1,0 +1,17 @@
+---
+import PaginaProducto from '../../components/PaginaProducto.astro';
+import { MODELOS, nombreModelo } from '../../data/sitio';
+
+export function getStaticPaths() {
+  return MODELOS.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const nombre = nombreModelo(m);
+const otros = MODELOS.filter((o) => o.slug !== m.slug).map((o) => ({ href: `/modelos/${o.slug}/`, tipo: o.tipo, nombre: o.nombre, foto: o.fotos[0] }));
+---
+<PaginaProducto m={m} titulo={nombre}
+  descripcion={`${m.linea} Cuero vacuno, hecho a mano en Villa La Angostura. Pedilo por mensaje.`}
+  sub="Nueva colección" bajada="Cuero vacuno · hecho a mano en Villa La Angostura" nota="varios colores disponibles"
+  mensaje={`Hola! Quiero consultar por el ${nombre}`}
+  volver={{ href: '/#coleccion', texto: 'Volver a la colección' }}
+  otrosTitulo={['Más de la', 'colección']} otros={otros} />

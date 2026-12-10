@@ -1,0 +1,49 @@
+---
+// Nota escrita a mano con una flecha curva dibujada (trazo redondeado de 3 px, mismo color que la nota).
+interface Props {
+  texto: string;
+  flecha?: 'izq' | 'der' | 'abajo' | 'abajo-der' | 'arriba' | 'arriba-der' | 'ninguna';
+  rot?: number;          // grados, entre -6 y 6
+  color?: string;        // una variable de la paleta, ej. 'var(--caramelo)'
+  class?: string;
+  tamano?: string;
+}
+const { texto, flecha = 'izq', rot = -4, color = 'var(--caramelo)', class: clase = '', tamano } = Astro.props;
+const horizontal = flecha === 'izq' || flecha === 'der';
+const voltear = flecha === 'der' || flecha === 'abajo-der' || flecha === 'arriba-der';
+const arriba = flecha === 'arriba' || flecha === 'arriba-der';
+const orden = flecha === 'izq' || flecha.startsWith('arriba') ? 'antes' : 'despues';
+---
+<span class={`nota nota--${flecha} nota--${orden} ${clase}`}
+  style={`--rot:${rot}deg; --c:${color};${tamano ? ` --tam:${tamano};` : ''}`}>
+  <span class="nota__texto">{texto}</span>
+  {flecha !== 'ninguna' && (
+    horizontal ? (
+      <svg class="nota__flecha" viewBox="0 0 100 50" aria-hidden="true"
+        style={voltear ? 'transform:scaleX(-1)' : undefined}>
+        <path d="M95 18 C72 4 42 6 12 32" />
+        <path d="M12 32 L25 30.5 M12 32 L16.5 19.5" />
+      </svg>
+    ) : (
+      <svg class="nota__flecha nota__flecha--v" viewBox="0 0 60 100" aria-hidden="true"
+        style={`transform:${voltear ? 'scaleX(-1) ' : ''}${arriba ? 'scaleY(-1)' : ''}`}>
+        <path d="M18 5 C46 24 46 60 28 92" />
+        <path d="M28 92 L25.5 79 M28 92 L39 84" />
+      </svg>
+    )
+  )}
+</span>
+<style>
+  .nota {
+    display: inline-flex; align-items: center; gap: .35em;
+    font-family: var(--f-mano); font-size: var(--tam, var(--t-mano)); line-height: 1.15;
+    color: var(--c); transform: rotate(var(--rot)); transform-origin: center;
+  }
+  .nota--antes { flex-direction: row-reverse; }
+  .nota--abajo, .nota--abajo-der, .nota--arriba, .nota--arriba-der { flex-direction: column; align-items: flex-start; }
+  .nota--arriba, .nota--arriba-der { flex-direction: column-reverse; }
+  .nota__texto { white-space: nowrap; }
+  .nota__flecha { width: 2.6em; height: 1.3em; flex: none; overflow: visible; }
+  .nota__flecha--v { width: 1.1em; height: 1.9em; margin-left: .8em; }
+  .nota__flecha path { fill: none; stroke: var(--c); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+</style>

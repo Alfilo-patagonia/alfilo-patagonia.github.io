@@ -1,0 +1,52 @@
+---
+import { SEO } from '../data/sitio';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+interface Props { titulo?: string; descripcion?: string; ogImagen?: string; ogAlt?: string }
+const { titulo = SEO.titulo, descripcion = SEO.descripcion, ogImagen = '/og.jpg', ogAlt = 'Logo de Al Filo Cueros sobre una foto del Top Zaino en el bosque.' } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(ogImagen, Astro.site);
+const ogGrande = ogImagen === '/og.jpg';
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonica} />
+  <meta name="theme-color" content="#F0EDE5" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Al Filo Cueros" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={canonica} />
+  <meta property="og:image" content={og} />
+  {ogGrande && <meta property="og:image:width" content="1200" />}
+  {ogGrande && <meta property="og:image:height" content="630" />}
+  <meta property="og:image:alt" content={ogAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Fuentes sin bloquear el primer render -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500&display=swap" /></noscript>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- Filtro de "temblor" para los trazos a mano (círculos de cuidados y sello) (se define una sola vez) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="temblor" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="ruido" />
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+  <slot />
+  <BotonWhatsApp />
+</body>
+</html>

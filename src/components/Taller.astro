@@ -1,0 +1,65 @@
+---
+import h1 from '../assets/fotos/taller_herramientas_1.jpg';
+import h2 from '../assets/fotos/taller_herramientas_2.jpg';
+import h3 from '../assets/fotos/taller_herramientas_3.jpg';
+import h4 from '../assets/fotos/taller_herramientas_4.jpg';
+import cintos from '../assets/fotos/taller_cinturones.jpg';
+import piezas from '../assets/fotos/taller_piezas.jpg';
+import Polaroid from './Polaroid.astro';
+import Dibujo from './Dibujo.astro';
+const GALERIA = [
+  { src: h1, alt: 'Herramientas de talabartería sobre la mesa del taller: martillo, sacabocados, leznas y un trozo de cuero.' },
+  { src: h4, alt: 'Herramientas del taller guardadas en un soporte de madera con bolsillos de cuero gris: leznas, sacabocados, ruedas de marcar y cuchillas.' },
+  { src: h3, alt: 'Cuatro herramientas de talabartería con cabo de madera alineadas sobre un cuero color suela.' },
+  { src: piezas, alt: 'Brazos que sostienen cueros colgados en perchas de madera, un chaleco con tachas y un cinturón marrón con hebilla redonda de bronce.' },
+  { src: cintos, pos: '35% 92%', alt: 'Tiras de cuero negro y marrón colgadas en una pared de madera, junto a un cinturón terminado con hebilla ovalada y dos cueros.' },
+];
+---
+<section class="seccion taller" id="taller" aria-labelledby="taller-titulo">
+  <div class="contenedor taller__top">
+    <div class="taller__texto">
+      <p class="sub">Del taller · Villa La Angostura</p>
+      <h2 id="taller-titulo" class="taller__titulo">Piezas <em>únicas</em></h2>
+      <p class="cursiva taller__cursiva">se corta, se cose<br /> y se termina<br /> a mano</p>
+      <div class="dibujos taller__dibujo" aria-hidden="true"><Dibujo nombre="aguja" class="taller__aguja" /><Dibujo nombre="alfileres" class="taller__alfileres" /></div>
+    </div>
+    <Polaroid src={h2} class="taller__grande" sizes="(min-width: 900px) 56vw, 92vw"
+      alt="Mesa de trabajo con cuchillas, ranurador, pinzas y regla sobre un cuero color caramelo." />
+  </div>
+  <div class="contenedor taller__galeria">
+    {GALERIA.map((g) => (
+      <Polaroid src={g.src} alt={g.alt} class="taller__g" style={g.pos ? `--pos:${g.pos}` : undefined} widths={[300, 500, 750]} sizes="(min-width: 900px) 19vw, 44vw" />
+    ))}
+  </div>
+</section>
+
+<style>
+  .taller { background: var(--crema); overflow: hidden; }
+  .taller__top { display: grid; gap: 1.5rem; }
+  .taller__texto { position: relative; z-index: 3; display: grid; gap: 1rem; justify-items: start; }
+  .taller__titulo { font-size: var(--t-h2); }
+  .taller__texto .taller__dibujo { position: absolute; left: 0; bottom: -.3rem; }
+  .taller__dibujo :global(.taller__aguja) { width: clamp(44px, 12vw, 80px); }
+  .taller__dibujo :global(.taller__alfileres) { width: clamp(32px, 8.5vw, 64px); margin-bottom: .2rem; }
+  .taller__cursiva { font-size: clamp(2.3rem, 10vw, 3rem); margin: .5rem 0 -1.1rem auto; text-align: right; transform: rotate(-4deg); white-space: nowrap; }
+  .taller__top :global(.taller__grande img) { aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 50%; }
+
+  .taller__galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem .75rem; margin-top: clamp(3rem, 7vw, 4.5rem); }
+  .taller__galeria :global(.taller__g img) { aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--pos, 50% 50%); }
+  .taller__galeria :global(.taller__g:first-child) { grid-column: 1 / -1; }
+  .taller__galeria :global(.taller__g:first-child img) { aspect-ratio: 4 / 3; }
+  .taller__galeria :global(.taller__g:nth-child(odd):not(:first-child)) { margin-top: 3rem; }
+
+  @media (min-width: 900px) {
+    .taller__top { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0; align-items: center; }
+    .taller__cursiva { font-size: clamp(2.6rem, 4.4vw, 4.2rem); margin: 1.5rem 0 0; text-align: left; justify-self: start; }
+    .taller__texto .taller__dibujo { position: static; order: 9; margin-top: 2rem; gap: .8rem; }
+    .taller__dibujo :global(.taller__aguja) { width: clamp(100px, 9vw, 130px); }
+    .taller__dibujo :global(.taller__alfileres) { width: clamp(80px, 7vw, 105px); margin-bottom: .6rem; }
+    .taller__galeria { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+    .taller__galeria :global(.taller__g:first-child) { grid-column: auto; }
+    .taller__galeria :global(.taller__g:first-child img) { aspect-ratio: 3 / 4; }
+    .taller__galeria :global(.taller__g:nth-child(odd):not(:first-child)) { margin-top: 0; }
+    .taller__galeria :global(.taller__g:nth-child(even)) { margin-top: 4rem; }
+  }
+</style>

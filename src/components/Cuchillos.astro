@@ -1,0 +1,62 @@
+---
+// Línea cuchillos de Al Filo (la marca madre). Textos tomados del manual de marca.
+import { Picture } from 'astro:assets';
+import { INSTAGRAM_CUCHILLOS, linkWhatsApp } from '../data/sitio';
+import mesa from '../assets/fotos/cuchillos_mesa.jpg';
+import asta from '../assets/fotos/cuchillos_asta.jpg';
+import Dibujo from './Dibujo.astro';
+
+const LINEA = ['Cuchillos de cocina y de asado', 'Juegos en caja de madera', 'Regalos empresariales', 'Piezas a medida'];
+---
+<section class="seccion cuchillos" id="cuchillos" aria-labelledby="cuchillos-titulo">
+  <div class="contenedor cuchillos__in">
+    <div class="cuchillos__texto">
+      <Dibujo nombre="hojas" class="cuchillos__dibujo" />
+      <p class="sub">Al Filo · Línea cuchillos</p>
+      <h2 id="cuchillos-titulo">Cuchillos <em>de taller</em></h2>
+      <p>Al Filo empezó con cuchillos artesanales: hojas de acero, cabos de maderas nobles y cajas también hechas a mano.</p>
+      <p>Cada cabo se corta, se talla y se pule a mano. El asta y la madera se eligen y se ajustan pieza por pieza.</p>
+      <ul class="cuchillos__lista" role="list">
+        {LINEA.map((l) => <li>{l}</li>)}
+      </ul>
+      <div class="cuchillos__botones">
+        <a class="boton boton--oscuro" href={INSTAGRAM_CUCHILLOS.url} target="_blank" rel="noopener">Ver en {INSTAGRAM_CUCHILLOS.usuario}</a>
+        <a class="boton boton--linea" href={linkWhatsApp('Hola! Quiero consultar por los cuchillos de Al Filo')} target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="cuchillos__fotos">
+      <p class="cursiva cuchillos__cursiva" aria-hidden="true">hecho a mano,<br />al filo del bosque</p>
+      <Picture src={asta} alt="Tres cuchillos con cabo de madera apoyados en un exhibidor hecho con un asta de ciervo."
+        widths={[400, 700, 1000]} sizes="(min-width: 900px) 28vw, 46vw" formats={['avif', 'webp']} loading="lazy" decoding="async" class="cf cf--2" />
+      <Picture src={mesa} alt="Cuchillos en sus cajas de madera al sol de la tarde y, adelante, un cuchillo junto a su vaina de cuero cosida a mano."
+        widths={[400, 700, 1000]} sizes="(min-width: 900px) 28vw, 46vw" formats={['avif', 'webp']} loading="lazy" decoding="async" class="cf cf--3" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cuchillos { background: var(--crema); }
+  .cuchillos__in { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
+  .cuchillos__texto :global(.cuchillos__dibujo) { position: absolute; right: 0; top: clamp(-5rem, -6vw, -2rem); width: clamp(70px, 9vw, 110px); }
+  .cuchillos__texto { position: relative; display: grid; gap: 1rem; justify-items: start; align-content: center; }
+  .cuchillos__texto .sub { color: var(--suela); }
+  .cuchillos__texto h2 { font-size: var(--t-h2); }
+  .cuchillos__texto p { margin: 0; max-width: 46ch; font-weight: 300; }
+  .cuchillos__lista { list-style: none; margin: .75rem 0 0; padding: 0; width: 100%; max-width: 30rem; border-top: 1px solid rgb(8 13 12 / .25); }
+  .cuchillos__lista li { padding: .8rem 0; border-bottom: 1px solid rgb(8 13 12 / .25); font-weight: 400; }
+  .cuchillos__botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+
+  .cuchillos__fotos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 4.2rem; }
+  .cuchillos__cursiva { position: absolute; z-index: 3; top: 0; right: .5rem; font-size: clamp(1.9rem, 7.5vw, 3rem); text-align: right; transform: rotate(-4deg); white-space: nowrap; }
+  @media (min-width: 900px) { .cuchillos__fotos { padding-top: 5.5rem; } }
+  .cuchillos__fotos > :global(picture) { display: block; min-width: 0; aspect-ratio: 3 / 4; }
+  .cuchillos__fotos :global(.cf) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cuchillos__fotos :global(.cf--2) { object-position: 60% 55%; }
+  .cuchillos__fotos :global(.cf--3) { object-position: 50% 55%; }
+
+  @media (min-width: 900px) {
+    .cuchillos__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+    .cuchillos__fotos > :global(picture) { aspect-ratio: 2 / 3; }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import Dibujo from './Dibujo.astro';
+import { CUIDADOS } from '../data/sitio';
+---
+<section class="seccion cuidados" id="cuidados" aria-labelledby="cuidados-titulo">
+  <div class="contenedor cuidados__in">
+    <div class="dibujos cuidados__dibujo" aria-hidden="true"><Dibujo nombre="lavanda-doble" class="cuidados__doble" /><Dibujo nombre="lavanda" class="cuidados__lavanda" /></div>
+    <div class="cuidados__enc">
+      <p class="sub">Cuidados</p>
+      <h2 id="cuidados-titulo">Nuestras prendas están confeccionadas en cuero vacuno <em>descarne gamuzado</em>.</h2>
+      <p class="cuidados__mano">Al ser un material natural, necesita algunos cuidados especiales para conservar su belleza.</p>
+    </div>
+    <ol class="pasos" role="list">
+      {CUIDADOS.map((texto, i) => (
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p><span class="sr">Paso {i + 1}: </span>{texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cuidados { background: var(--blanco); }
+  .cuidados__in { position: relative; display: grid; gap: clamp(3rem, 7vw, 4.5rem); }
+  .cuidados__in .cuidados__dibujo { position: absolute; right: var(--gutter); top: clamp(-5.5rem, -9vw, -3.5rem); gap: .2rem; }
+  .cuidados__dibujo :global(.cuidados__lavanda) { width: clamp(50px, 8vw, 84px); }
+  .cuidados__dibujo :global(.cuidados__doble) { width: clamp(26px, 4vw, 44px); transform: rotate(-8deg); }
+  .cuidados__enc { display: grid; gap: 1rem; justify-items: start; max-width: 40rem; }
+  .cuidados__enc h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; max-width: 22ch; }
+  .cuidados__mano { font-family: var(--f-mano); font-size: var(--t-mano); line-height: 1.35; color: var(--suela); max-width: 30ch; transform: rotate(-2deg); margin: .5rem 0 0; }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; }
+  .paso { display: grid; gap: .9rem; align-content: start; }
+  .paso__num { font-family: var(--f-titulo); font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; padding-bottom: .9rem; border-bottom: 1px solid var(--caramelo); }
+  .paso p { margin: 0; font-size: 1rem; max-width: 32ch; }
+  @media (min-width: 900px) {
+    .cuidados__enc { max-width: none; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+    .cuidados__enc .sub { grid-column: 1 / -1; }
+    .cuidados__mano { justify-self: end; }
+  }
+  @media (min-width: 768px) {
+    .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+  }
+</style>

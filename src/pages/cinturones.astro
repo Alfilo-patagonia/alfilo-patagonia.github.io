@@ -1,0 +1,12 @@
+---
+import PaginaProducto from '../components/PaginaProducto.astro';
+import { MODELOS, CINTURON } from '../data/sitio';
+
+const otros = MODELOS.slice(0, 3).map((o) => ({ href: `/modelos/${o.slug}/`, tipo: o.tipo, nombre: o.nombre, foto: o.fotos[0] }));
+---
+<PaginaProducto m={CINTURON} titulo="Cinturones"
+  descripcion={`${CINTURON.linea} Hecho a mano en Villa La Angostura. Pedilo por mensaje.`}
+  sub="Cinturones" bajada="Hecho a mano en Villa La Angostura"
+  mensaje="Hola! Quiero consultar por los cinturones"
+  volver={{ href: '/', texto: 'Volver al inicio' }}
+  otrosTitulo={['Mirá también la', 'colección']} otros={otros} />

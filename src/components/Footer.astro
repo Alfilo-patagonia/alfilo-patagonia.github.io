@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import logoBlanco from '../assets/logo/logo_white.png';
+import { INSTAGRAM_CUEROS, INSTAGRAM_CUCHILLOS } from '../data/sitio';
+const anio = new Date().getFullYear();
+---
+<footer class="footer oscuro">
+  <div class="contenedor footer__in">
+    <Image src={logoBlanco} alt="Al Filo Cueros · Patagonia" widths={[220, 440]} sizes="200px" class="footer__logo" loading="lazy" />
+    <p class="footer__lugar">Hecho a mano en Villa La Angostura, Neuquén · Patagonia</p>
+    <ul class="footer__redes" role="list">
+      <li><span class="sub">Cueros</span><a href={INSTAGRAM_CUEROS.url} target="_blank" rel="noopener">{INSTAGRAM_CUEROS.usuario}</a></li>
+      <li><span class="sub">Cuchillos</span><a href={INSTAGRAM_CUCHILLOS.url} target="_blank" rel="noopener">{INSTAGRAM_CUCHILLOS.usuario}</a></li>
+    </ul>
+    <p class="footer__anio">© {anio} Al Filo Cueros</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--carbon); color: var(--crema); padding-block: clamp(3.5rem, 8vw, 5.5rem) 2rem; }
+  .footer__in { display: grid; gap: 1.75rem; justify-items: center; text-align: center; }
+  .footer__in :global(.footer__logo) { width: 200px; height: auto; margin: 1rem; }
+  .footer__lugar { margin: 0; max-width: 32ch; }
+  .footer__redes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3rem; }
+  .footer__redes li { display: grid; gap: .1rem; }
+  .footer__redes .sub { color: var(--arena); font-size: .7rem; }
+  .footer__redes a { display: inline-block; padding: .5rem 0; font-weight: 400; text-underline-offset: .3em; text-decoration-color: var(--caramelo); text-decoration-thickness: 1.5px; }
+  .footer__redes a:hover { color: var(--arena); }
+  .footer__anio { margin: 1.5rem 0 0; font-size: .85rem; color: var(--arena); }
+</style>
