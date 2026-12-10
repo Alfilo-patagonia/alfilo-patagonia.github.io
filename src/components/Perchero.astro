@@ -1,5 +1,4 @@
 ---
-import Dibujo from './Dibujo.astro';
 // Perchero: las prendas colgadas una al lado de la otra. Al pasar el mouse se ve el detalle con lupa;
 // al hacer clic (o tocar, en el celular) se abre el visor para girar la prenda.
 import { Picture, getImage } from 'astro:assets';
@@ -15,7 +14,6 @@ const piezas = await Promise.all(PERCHERO.map(async (p) => {
 ---
 <section class="perchero" id="perchero" aria-labelledby="perchero-titulo">
   <div class="contenedor perchero__enc">
-    <Dibujo nombre="rollo" class="perchero__dibujo" />
     <p class="sub">El perchero</p>
     <h2 id="perchero-titulo">Elegí <em>tu pieza</em></h2>
     <NotaMano texto="tocá una prenda para girarla" flecha="abajo" rot={-3} color="var(--caramelo)" class="perchero__nota" />
@@ -78,7 +76,6 @@ const piezas = await Promise.all(PERCHERO.map(async (p) => {
   .perchero { padding-top: var(--seccion); background: var(--crema); }
   .perchero__enc { position: relative; display: grid; gap: 1rem; justify-items: start; margin-bottom: 1.5rem; }
   .perchero__enc h2 { font-size: var(--t-h2); }
-  .perchero__enc :global(.perchero__dibujo) { position: absolute; right: var(--gutter); top: 0; width: clamp(70px, 12vw, 130px); }
   .perchero__enc :global(.perchero__nota) { margin-left: 8%; font-size: clamp(1.25rem, 4.6vw, 1.6rem); }
   @media (min-width: 768px) { .perchero__enc :global(.perchero__nota) { margin-left: 30%; } }
 
