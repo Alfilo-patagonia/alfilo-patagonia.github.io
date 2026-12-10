@@ -2,10 +2,10 @@
 import { SEO } from '../data/sitio';
 import BotonWhatsApp from './BotonWhatsApp.astro';
 interface Props { titulo?: string; descripcion?: string; ogImagen?: string; ogAlt?: string }
-const { titulo = SEO.titulo, descripcion = SEO.descripcion, ogImagen = '/og.jpg', ogAlt = 'Logo de Al Filo Cueros sobre una foto del Top Zaino en el bosque.' } = Astro.props;
+const { titulo = SEO.titulo, descripcion = SEO.descripcion, ogImagen = '/og-caballo.jpg', ogAlt = 'Primer plano de la cara de un caballo alazán con una mancha blanca en la frente.' } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(ogImagen, Astro.site);
-const ogGrande = ogImagen === '/og.jpg';
+const ogGrande = ogImagen === '/og-caballo.jpg';
 ---
 <!doctype html>
 <html lang="es-AR">

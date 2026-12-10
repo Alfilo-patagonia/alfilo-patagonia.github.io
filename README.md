@@ -87,7 +87,7 @@ Los títulos de cada sección están en su componente, en `src/components/` (un 
 
 No hace falta convertir nada a WebP ni AVIF: Astro lo hace solo al compilar.
 
-La imagen para compartir en redes (`public/og.jpg`, 1200 × 630) y los favicons (`public/favicon*`, `apple-touch-icon.png`, hechos con la montaña del logo) son archivos fijos: reemplazalos con el mismo nombre si cambian.
+La imagen para compartir en redes (`public/og-caballo.jpg`, 1200 × 630, el caballo de la portada; si la cambiás, usá un nombre de archivo nuevo para que WhatsApp no muestre la vieja guardada) y los favicons (`public/favicon*`, `apple-touch-icon.png`, hechos con la montaña del logo) son archivos fijos: reemplazalos con el mismo nombre si cambian.
 
 ### Dominio
 
@@ -141,7 +141,7 @@ src/
   pages/cinturones.astro      la página de cinturones
   components/PaginaProducto.astro  el diseño compartido de esas páginas
   pages/404.astro
-public/                  favicons, og.jpg
+public/                  favicons, og-caballo.jpg
 ```
 
 ## Estilo minimalista
