@@ -28,7 +28,7 @@ import { MENU } from '../data/sitio';
   .header__logo { display: block; position: relative; width: clamp(120px, 26vw, 168px); padding: .35rem 0; transition: width .3s; }
   .header__logo :global(.logo) { display: block; width: 100%; height: auto; }
   .header__logo :global(.logo--negro) { position: absolute; inset: .35rem 0 auto; opacity: 0; }
-  .solido { background: var(--crema); color: var(--carbon); box-shadow: 0 1px 0 rgb(75 51 36 / .14); }
+  .solido { background: var(--crema); color: var(--suela); box-shadow: 0 1px 0 rgb(75 51 36 / .14); }
   .solido .header__logo { width: 120px; }
   .solido .header__logo :global(.logo--negro) { opacity: 1; }
   .solido .header__logo :global(.logo--blanco) { opacity: 0; }
@@ -41,10 +41,10 @@ import { MENU } from '../data/sitio';
 
   /* Mobile: menú desplegable */
   @media (max-width: 899px) {
-    .header__nav { position: absolute; inset: 100% 0 auto; background: var(--crema); color: var(--carbon); padding: .5rem var(--gutter) 1.25rem; box-shadow: 0 14px 24px -16px rgb(8 13 12 / .35); display: none; }
+    .header__nav { position: absolute; inset: 100% 0 auto; background: var(--crema); color: var(--suela); padding: .5rem var(--gutter) 1.25rem; box-shadow: 0 14px 24px -16px rgb(8 13 12 / .35); display: none; }
     .header__nav.abierto { display: block; }
     .header__nav li + li { border-top: 1px solid var(--arena); }
-    .menu-abierto { background: var(--crema); color: var(--carbon); }
+    .menu-abierto { background: var(--crema); color: var(--suela); }
     .menu-abierto .header__logo :global(.logo--negro) { opacity: 1; }
     .menu-abierto .header__logo :global(.logo--blanco) { opacity: 0; }
   }

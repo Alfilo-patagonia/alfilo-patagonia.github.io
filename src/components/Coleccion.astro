@@ -57,17 +57,17 @@ import NotaMano from './NotaMano.astro';
   .pieza__foto { display: block; overflow: hidden; }
   .pieza__foto :global(img) { transition: transform .6s ease; }
   .pieza__foto:hover :global(img) { transform: scale(1.03); }
-  .pieza__mas { position: absolute; left: 1rem; bottom: 1rem; background: var(--crema); color: var(--carbon); font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tracking-sub); text-transform: uppercase; padding: .45rem .8rem; border-radius: var(--radio); }
+  .pieza__mas { position: absolute; left: 1rem; bottom: 1rem; background: var(--crema); color: var(--suela); font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tracking-sub); text-transform: uppercase; padding: .45rem .8rem; border-radius: var(--radio); }
   .modelo a { text-decoration: none; }
   .pieza__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
-  .pieza__ver { font-weight: 400; color: var(--carbon); text-decoration: underline 1.5px var(--caramelo); text-underline-offset: .35em; padding: .75rem 0; }
+  .pieza__ver { font-weight: 400; color: var(--suela); text-decoration: underline 1.5px var(--caramelo); text-underline-offset: .35em; padding: .75rem 0; }
   .pieza__ver:hover { color: var(--suela); }
   .pieza__texto { padding-top: 1.4rem; display: grid; justify-items: start; gap: .5rem; }
   .pieza__texto p { margin: 0 0 .6rem; color: var(--suela); }
   .coleccion__nota { display: grid; justify-items: center; gap: 1.25rem; margin-top: clamp(3.5rem, 8vw, 5rem); }
   .medida { max-width: 34rem; border-left: 3px solid var(--caramelo); padding: .25rem 0 .25rem 1.25rem; }
   .medida .sub { margin: 0 0 .6rem; color: var(--caramelo); }
-  .medida p:last-child { margin: 0; color: var(--carbon); }
+  .medida p:last-child { margin: 0; color: var(--suela); }
   @media (min-width: 768px) {
     .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pieza:nth-child(even) { margin-top: clamp(4rem, 10vw, 9rem); }

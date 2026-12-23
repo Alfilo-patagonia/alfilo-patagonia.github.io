@@ -93,7 +93,7 @@ const og = await getImage({ src: m.fotos[0].src, width: 1200, format: 'jpg', qua
 <style>
   .modelo-pag { padding-top: 6.5rem; }
   .volver { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 400; text-decoration: none; color: var(--suela); margin-bottom: 1rem; }
-  .volver:hover { color: var(--carbon); }
+  .volver:hover { color: var(--suela); }
   .volver svg, .galeria__btn svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .modelo-pag__in { display: grid; gap: 2rem; padding-bottom: var(--seccion); }
 
@@ -105,8 +105,8 @@ const og = await getImage({ src: m.fotos[0].src, width: 1200, format: 'jpg', qua
   .galeria__pista { align-items: center; }
   .galeria__foto--h :global(img) { aspect-ratio: auto; }
   .galeria__nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .75rem; }
-  .galeria__btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid var(--carbon); border-radius: 50%; background: none; color: var(--carbon); cursor: pointer; }
-  .galeria__btn:hover { background: var(--carbon); color: var(--crema); }
+  .galeria__btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid var(--suela); border-radius: 50%; background: none; color: var(--suela); cursor: pointer; }
+  .galeria__btn:hover { background: var(--suela); color: var(--crema); }
   .galeria__cuenta { font-weight: 400; font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
 
   .ficha { display: grid; gap: 1rem; justify-items: start; align-content: start; }
@@ -114,7 +114,7 @@ const og = await getImage({ src: m.fotos[0].src, width: 1200, format: 'jpg', qua
   .ficha__linea { font-size: 1.15rem; font-weight: 400; margin: 0; }
   .ficha__bajada { color: var(--suela); margin: 0; }
   .ficha__botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
-  .ficha__lista { list-style: none; margin: 1rem 0 0; padding: 0; width: 100%; border-top: 1px solid var(--carbon); }
+  .ficha__lista { list-style: none; margin: 1rem 0 0; padding: 0; width: 100%; border-top: 1px solid var(--suela); }
   .ficha__lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: .9rem 0; border-bottom: 1px solid rgb(8 13 12 / .3); }
   .ficha__lista li > span:last-child, .ficha__lista a { color: var(--suela); font-weight: 400; }
   .ficha__lista a { text-decoration: underline 1.5px var(--caramelo); text-underline-offset: .3em; }

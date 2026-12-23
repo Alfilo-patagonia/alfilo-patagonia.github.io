@@ -3,7 +3,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--crema); color: var(--carbon);
+  margin: 0; background: var(--crema); color: var(--suela);
   font-family: var(--f-texto); font-weight: 300; font-size: var(--t-texto); line-height: 1.65;
   overflow-x: clip;
 }
@@ -40,11 +40,11 @@ strong { font-weight: 500; }
   transition: background-color .2s, color .2s, border-color .2s;
 }
 .boton--claro { color: #fff; }
-.boton--claro:hover { background: #fff; color: var(--carbon); border-color: #fff; }
-.boton--oscuro { background: var(--carbon); color: var(--crema); border-color: var(--carbon); }
-.boton--oscuro:hover { background: var(--suela); border-color: var(--suela); }
-.boton--linea { color: var(--carbon); }
-.boton--linea:hover { background: var(--carbon); color: var(--crema); }
+.boton--claro:hover { background: #fff; color: var(--suela); border-color: #fff; }
+.boton--oscuro { background: var(--suela); color: var(--crema); border-color: var(--suela); }
+.boton--oscuro:hover { background: var(--musgo); border-color: var(--musgo); }
+.boton--linea { color: var(--suela); }
+.boton--linea:hover { background: var(--suela); color: var(--crema); }
 .boton svg { width: 1.25rem; height: 1.25rem; flex: none; }
 
 /* Foco visible y navegable con teclado */
@@ -52,7 +52,7 @@ strong { font-weight: 500; }
 .hero :focus-visible, .oscuro :focus-visible { outline-color: var(--arena); }
 
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.saltar { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--carbon); color: var(--crema); padding: .75rem 1rem; border-radius: var(--radio); }
+.saltar { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--suela); color: var(--crema); padding: .75rem 1rem; border-radius: var(--radio); }
 .saltar:focus { top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,4 +63,4 @@ strong { font-weight: 500; }
 /* Cursiva grande que se superpone a una foto (estilo editorial) */
 .dibujos { display: flex; align-items: flex-end; gap: .35rem; pointer-events: none; }
 .dibujos > .dibujo { flex: none; }
-.cursiva { font-family: var(--f-mano); font-size: var(--t-cursiva); line-height: 1.08; color: var(--carbon); margin: 0; pointer-events: none; position: relative; z-index: 2; }
+.cursiva { font-family: var(--f-mano); font-size: var(--t-cursiva); line-height: 1.08; color: var(--suela); margin: 0; pointer-events: none; position: relative; z-index: 2; }
