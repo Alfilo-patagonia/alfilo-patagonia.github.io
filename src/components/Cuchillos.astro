@@ -1,7 +1,8 @@
 ---
 // Línea cuchillos de Al Filo (la marca madre). Textos tomados del manual de marca.
 import { Picture } from 'astro:assets';
-import { INSTAGRAM_CUCHILLOS, linkWhatsApp } from '../data/sitio';
+import { INSTAGRAM_CUCHILLOS, linkWhatsAppCuchillos } from '../data/sitio';
+import CatalogoCuchillos from './CatalogoCuchillos.astro';
 import mesa from '../assets/fotos/cuchillos_mesa.jpg';
 import asta from '../assets/fotos/cuchillos_asta.jpg';
 import Dibujo from './Dibujo.astro';
@@ -21,7 +22,7 @@ const LINEA = ['Cuchillos de cocina y de asado', 'Juegos en caja de madera', 'Va
       </ul>
       <div class="cuchillos__botones">
         <a class="boton boton--oscuro" href={INSTAGRAM_CUCHILLOS.url} target="_blank" rel="noopener">Ver en {INSTAGRAM_CUCHILLOS.usuario}</a>
-        <a class="boton boton--linea" href={linkWhatsApp('Hola! Quiero consultar por los cuchillos de Al Filo')} target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="boton boton--linea" href={linkWhatsAppCuchillos('Hola! Quiero consultar por los cuchillos de Al Filo')} target="_blank" rel="noopener">Consultar por WhatsApp</a>
       </div>
     </div>
 
@@ -33,6 +34,7 @@ const LINEA = ['Cuchillos de cocina y de asado', 'Juegos en caja de madera', 'Va
         widths={[400, 700, 1000]} sizes="(min-width: 900px) 28vw, 46vw" formats={['avif', 'webp']} loading="lazy" decoding="async" class="cf cf--3" />
     </div>
   </div>
+  <CatalogoCuchillos />
 </section>
 
 <style>

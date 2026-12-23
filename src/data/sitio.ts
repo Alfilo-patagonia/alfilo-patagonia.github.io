@@ -34,6 +34,11 @@ export const INSTAGRAM_CUCHILLOS = { usuario: '@alfilo.patagonia', url: 'https:/
 export const linkWhatsApp = (mensaje: string) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 
+/** Línea cuchillos: tiene su propio WhatsApp, que sale de src/data/cuchillos.json. */
+import cuchillos from './cuchillos.json';
+export const linkWhatsAppCuchillos = (mensaje: string) =>
+  `${cuchillos.marca.whatsapp_link}?text=${encodeURIComponent(mensaje)}`;
+
 export const SEO = {
   titulo: 'Al Filo Cueros · Prendas de cuero hechas a mano en la Patagonia',
   descripcion:

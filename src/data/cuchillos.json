@@ -1,0 +1,612 @@
+{
+  "marca": {
+    "marca": "Al Filo Patagonia",
+    "tagline": "Cuchillos artesanales · Modelos únicos",
+    "ubicacion": "Villa La Angostura, Neuquén, Patagonia",
+    "whatsapp": "2944 623829",
+    "whatsapp_link": "https://wa.me/5492944623829",
+    "instagram": "@alfilo.patagonia",
+    "instagram_url": "https://www.instagram.com/alfilo.patagonia/",
+    "envios": "Envíos a todo el país. Al valor del cuchillo se suma el costo del envío.",
+    "pagos": [
+      "Mercado Pago",
+      "Transferencia"
+    ],
+    "personalizados": "Consultanos por el modelo que quieras o creamos uno personalizado, con la madera, el asta y la vaina que elijas.",
+    "frase_navidad": "Esta Navidad, regalá un cuchillo único.",
+    "precios_vigentes": "Diciembre 2026"
+  },
+  "modelos": [
+    {
+      "modelo": "01",
+      "nombre": "Modelo 01",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado de asta de ciervo y terminaciones en bronce. Vaina de cuero vaqueta con detalles en cuero repujado y botón de seguridad para el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-01/cuchillo.png",
+          "webp": "modelos/modelo-01/cuchillo.webp",
+          "size": [
+            754,
+            176
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-01/vaina-lado-a.png",
+          "webp": "modelos/modelo-01/vaina-lado-a.webp",
+          "size": [
+            786,
+            499
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-01/vaina-lado-b.png",
+          "webp": "modelos/modelo-01/vaina-lado-b.webp",
+          "size": [
+            791,
+            487
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-01/sobre-tela.jpg",
+          "webp": "modelos/modelo-01/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-01/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-01/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "02",
+      "nombre": "Modelo 02",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado en combinación de madera de radal, alerce y lenga. Vaina de lonja de cuero curtida a mano, con cierre de botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-02/cuchillo.png",
+          "webp": "modelos/modelo-02/cuchillo.webp",
+          "size": [
+            1103,
+            404
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-02/vaina-lado-a.png",
+          "webp": "modelos/modelo-02/vaina-lado-a.webp",
+          "size": [
+            1465,
+            617
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-02/vaina-lado-b.png",
+          "webp": "modelos/modelo-02/vaina-lado-b.webp",
+          "size": [
+            995,
+            297
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-02/sobre-tela.jpg",
+          "webp": "modelos/modelo-02/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-02/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-02/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "03",
+      "nombre": "Modelo 03",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado de asta de ciervo, bronce y madera de radal. Vaina de cuero vacuno, con enganche para cinturón y cierre de botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-03/cuchillo.png",
+          "webp": "modelos/modelo-03/cuchillo.webp",
+          "size": [
+            1131,
+            587
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-03/vaina-lado-a.png",
+          "webp": "modelos/modelo-03/vaina-lado-a.webp",
+          "size": [
+            1349,
+            468
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-03/vaina-lado-b.png",
+          "webp": "modelos/modelo-03/vaina-lado-b.webp",
+          "size": [
+            1164,
+            573
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-03/sobre-tela.jpg",
+          "webp": "modelos/modelo-03/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-03/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-03/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "04",
+      "nombre": "Modelo 04",
+      "precio_ars": 90000,
+      "precio_texto": "$90.000",
+      "descripcion": "Encabado en madera de alerce y radal, con terminaciones en bronce. Vaina de cuero vaqueta, con cierre de engarce en cordón de vaqueta.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-04/cuchillo.png",
+          "webp": "modelos/modelo-04/cuchillo.webp",
+          "size": [
+            670,
+            100
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-04/vaina-lado-a.png",
+          "webp": "modelos/modelo-04/vaina-lado-a.webp",
+          "size": [
+            930,
+            353
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-04/vaina-lado-b.png",
+          "webp": "modelos/modelo-04/vaina-lado-b.webp",
+          "size": [
+            819,
+            537
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-04/sobre-tela.jpg",
+          "webp": "modelos/modelo-04/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-04/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-04/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "05",
+      "nombre": "Modelo 05",
+      "precio_ars": 90000,
+      "precio_texto": "$90.000",
+      "descripcion": "Encabado en madera de alerce y radal, con detalles en bronce. Vaina de cuero vaqueta.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo-lado-a": {
+          "png": "modelos/modelo-05/cuchillo-lado-a.png",
+          "webp": "modelos/modelo-05/cuchillo-lado-a.webp",
+          "size": [
+            1137,
+            140
+          ]
+        },
+        "cuchillo-lado-b": {
+          "png": "modelos/modelo-05/cuchillo-lado-b.png",
+          "webp": "modelos/modelo-05/cuchillo-lado-b.webp",
+          "size": [
+            1097,
+            183
+          ]
+        },
+        "vaina": {
+          "png": "modelos/modelo-05/vaina.png",
+          "webp": "modelos/modelo-05/vaina.webp",
+          "size": [
+            1416,
+            237
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-05/sobre-tela.jpg",
+          "webp": "modelos/modelo-05/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-05/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-05/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "06",
+      "nombre": "Modelo 06",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado de asta de ciervo, con detalles en bronce. Vaina de cuero vaqueta con aplicación de cuero repujado y cierre con botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo-lado-a": {
+          "png": "modelos/modelo-06/cuchillo-lado-a.png",
+          "webp": "modelos/modelo-06/cuchillo-lado-a.webp",
+          "size": [
+            1045,
+            302
+          ]
+        },
+        "cuchillo-lado-b": {
+          "png": "modelos/modelo-06/cuchillo-lado-b.png",
+          "webp": "modelos/modelo-06/cuchillo-lado-b.webp",
+          "size": [
+            1031,
+            185
+          ]
+        },
+        "vaina": {
+          "png": "modelos/modelo-06/vaina.png",
+          "webp": "modelos/modelo-06/vaina.webp",
+          "size": [
+            1124,
+            561
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-06/sobre-tela.jpg",
+          "webp": "modelos/modelo-06/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-06/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-06/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "07",
+      "nombre": "Modelo 07",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado en madera de alerce, radal y raulí. Vaina de cuero vacuno, con enganche para cinturón y cierre de botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-07/cuchillo.png",
+          "webp": "modelos/modelo-07/cuchillo.webp",
+          "size": [
+            1176,
+            164
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-07/vaina-lado-a.png",
+          "webp": "modelos/modelo-07/vaina-lado-a.webp",
+          "size": [
+            1288,
+            319
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-07/vaina-lado-b.png",
+          "webp": "modelos/modelo-07/vaina-lado-b.webp",
+          "size": [
+            1122,
+            265
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-07/sobre-tela.jpg",
+          "webp": "modelos/modelo-07/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-07/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-07/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "08",
+      "nombre": "Modelo 08",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado de asta de ciervo, con detalles en bronce. Vaina de cuero vacuno, con enganche para cinturón y cierre de botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-08/cuchillo.png",
+          "webp": "modelos/modelo-08/cuchillo.webp",
+          "size": [
+            1434,
+            235
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-08/vaina-lado-a.png",
+          "webp": "modelos/modelo-08/vaina-lado-a.webp",
+          "size": [
+            1370,
+            510
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-08/vaina-lado-b.png",
+          "webp": "modelos/modelo-08/vaina-lado-b.webp",
+          "size": [
+            1366,
+            393
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-08/sobre-tela.jpg",
+          "webp": "modelos/modelo-08/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-08/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-08/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "09",
+      "nombre": "Modelo 09",
+      "precio_ars": 90000,
+      "precio_texto": "$90.000",
+      "descripcion": "Encabado en madera de radal. Vaina de cuero vacuno, con enganche para cinturón y cierre de botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-09/cuchillo.png",
+          "webp": "modelos/modelo-09/cuchillo.webp",
+          "size": [
+            1323,
+            242
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-09/vaina-lado-a.png",
+          "webp": "modelos/modelo-09/vaina-lado-a.webp",
+          "size": [
+            1161,
+            389
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-09/vaina-lado-b.png",
+          "webp": "modelos/modelo-09/vaina-lado-b.webp",
+          "size": [
+            1277,
+            474
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-09/sobre-tela.jpg",
+          "webp": "modelos/modelo-09/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-09/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-09/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    },
+    {
+      "modelo": "10",
+      "nombre": "Modelo 10",
+      "precio_ars": 110000,
+      "precio_texto": "$110.000",
+      "descripcion": "Encabado de asta de ciervo, con detalles en bronce. Vaina de cuero vacuno, con enganche para cinturón y cierre de botón para seguridad en el traslado.",
+      "opciones": [
+        "con vaina",
+        "sin vaina"
+      ],
+      "pieza_unica": true,
+      "imagenes": {
+        "cuchillo": {
+          "png": "modelos/modelo-10/cuchillo.png",
+          "webp": "modelos/modelo-10/cuchillo.webp",
+          "size": [
+            1292,
+            319
+          ]
+        },
+        "vaina-lado-a": {
+          "png": "modelos/modelo-10/vaina-lado-a.png",
+          "webp": "modelos/modelo-10/vaina-lado-a.webp",
+          "size": [
+            1215,
+            237
+          ]
+        },
+        "vaina-lado-b": {
+          "png": "modelos/modelo-10/vaina-lado-b.png",
+          "webp": "modelos/modelo-10/vaina-lado-b.webp",
+          "size": [
+            1212,
+            416
+          ]
+        },
+        "sobre-tela": {
+          "jpg": "modelos/modelo-10/sobre-tela.jpg",
+          "webp": "modelos/modelo-10/sobre-tela.webp",
+          "size": [
+            1080,
+            1020
+          ]
+        },
+        "vertical-sobre-tela": {
+          "jpg": "modelos/modelo-10/vertical-sobre-tela.jpg",
+          "webp": "modelos/modelo-10/vertical-sobre-tela.webp",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      }
+    }
+  ],
+  "opcional_caja": {
+    "nombre": "Opcional: caja de madera",
+    "precio_texto": "Consultar valor",
+    "descripcion": "Caja confeccionada con tejas de alerce recicladas. En lugar de la vaina o junto con ella.",
+    "imagenes": {
+      "cuchillo": {
+        "png": "caja/cuchillo.png",
+        "webp": "caja/cuchillo.webp",
+        "size": [
+          1434,
+          235
+        ]
+      },
+      "caja-con-cuchillo": {
+        "png": "caja/caja-con-cuchillo.png",
+        "webp": "caja/caja-con-cuchillo.webp",
+        "size": [
+          1389,
+          480
+        ]
+      },
+      "sobre-tela": {
+        "jpg": "caja/sobre-tela.jpg",
+        "webp": "caja/sobre-tela.webp",
+        "size": [
+          1080,
+          1020
+        ]
+      },
+      "vertical-sobre-tela": {
+        "jpg": "caja/vertical-sobre-tela.jpg",
+        "webp": "caja/vertical-sobre-tela.webp",
+        "size": [
+          1080,
+          1920
+        ]
+      }
+    }
+  },
+  "estilo": {
+    "colores": {
+      "tinta": "#141414",
+      "texto_secundario": "#2A2A2A",
+      "fondo_lino": "#CFC5B6",
+      "crema_texto_sobre_negro": "#F2F0EC"
+    },
+    "tipografias": {
+      "titulos": "Cormorant Garamond, itálica 500 (Google Fonts)",
+      "textos": "DM Sans 400/500/600 (Google Fonts); etiquetas en mayúsculas con letter-spacing ~0.3em"
+    }
+  }
+}

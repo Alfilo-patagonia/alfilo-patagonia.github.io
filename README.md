@@ -71,7 +71,12 @@ Los títulos de cada sección están en su componente, en `src/components/` (un 
 
 - **Portada:** el texto bajo «Piezas únicas» es «Hecho a mano en el taller.» (en `Hero.astro`).
 - **Cómo pedir:** «Comunicate por WhatsApp o por Instagram» (en `PEDIDOS`, `src/data/sitio.ts`).
-- **Cuchillos:** sección de la línea de cuchillos de Al Filo, en la página principal entre Cuidados y Cómo pedir, con su ítem «Cuchillos» en el menú. Los textos están adaptados del manual de marca de Al Filo (sin nombres propios y sin usar el logo de ese manual). El botón de Instagram va a `INSTAGRAM_CUCHILLOS` (@alfilo.patagonia) y el de WhatsApp manda «Hola! Quiero consultar por los cuchillos de Al Filo». Fotos: `src/assets/fotos/cuchillos_asta.jpg` y `cuchillos_mesa.jpg`.
+- **Cuchillos:** sección de la línea de cuchillos de Al Filo, en la página principal entre Cuidados y Cómo pedir, con su ítem «Cuchillos» en el menú. Los textos están adaptados del manual de marca de Al Filo (sin nombres propios y sin usar el logo de ese manual). El botón de Instagram va a `INSTAGRAM_CUCHILLOS` (@alfilo.patagonia) y el de WhatsApp va al número de cuchillos (2944 623829) con «Hola! Quiero consultar por los cuchillos de Al Filo». Fotos: `src/assets/fotos/cuchillos_asta.jpg` y `cuchillos_mesa.jpg`.
+- **Catálogo de cuchillos** (`src/components/CatalogoCuchillos.astro`, abajo de la sección Cuchillos): los 10 modelos, la caja de madera opcional, un bloque «¿Tenés otro modelo en mente?» para personalizados, envíos, pagos y el botón «Descargar catálogo (PDF)».
+  - **Todo sale de `src/data/cuchillos.json`** (el `modelos.json` del paquete de la campaña): precios, descripciones, opciones, frase de campaña, mes de los precios, WhatsApp y textos de envíos y pagos. Para cambiar un precio o una descripción, editá solo ese archivo.
+  - **WhatsApp de cuchillos:** sale de `marca.whatsapp_link` del JSON (hoy https://wa.me/5492944623829). Cada modelo manda «Hola! Me interesa el Modelo 03» (con su número); la caja y los personalizados tienen su propio mensaje. El resto del sitio (y el botón flotante) sigue usando el WhatsApp de cueros.
+  - **Fotos:** `src/assets/cuchillos/modelos/modelo-XX/sobre-tela.jpg` y `src/assets/cuchillos/caja/sobre-tela.jpg`, en las mismas rutas que indica el JSON. Para sumar un modelo: agregalo al JSON y poné su foto en la carpeta con ese nombre.
+  - **Catálogo PDF:** `public/catalogo-cuchillos-al-filo.pdf`. Para actualizarlo, reemplazá el archivo con el mismo nombre.
 
 ### Fotos
 
@@ -148,7 +153,7 @@ public/                  favicons, og-portada.jpg
 
 - Fondos claros: secciones alternadas en crema (`--crema`) y blanco (`--blanco`). Solo el pie queda oscuro.
 - Fotos limpias, sin cinta, sin giro y sin sombra (`src/components/Polaroid.astro`).
-- Cursiva grande superpuesta a las fotos con la clase `.cursiva` (en `src/styles/global.css`, tamaño `--t-cursiva`): en Taller («se corta, se cose y se termina a mano») y en Cuchillos («hecho a mano, al filo del bosque»).
+- Cursiva grande superpuesta a las fotos con la clase `.cursiva` (en `src/styles/global.css`, tamaño `--t-cursiva`): en Taller («se corta, se cose y se termina a mano») y en Cuchillos («Cada cabo se corta, se talla y se pule a mano.»).
 - Cuidados con números grandes 01 · 02 · 03 y una línea caramelo.
 
 ## Publicar en GitHub Pages
